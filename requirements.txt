@@ -1,0 +1,7 @@
+# 需要 Python >= 3.11（pipeline/core/models.py 使用 enum.StrEnum）
+# 版本为实际跑通产出的精确版本，避免数字随库版本漂移
+jieba==0.42.1
+scikit-learn==1.9.1
+pandas==3.1.2
+xlsxwriter==3.3.5
+httpx==0.29.0

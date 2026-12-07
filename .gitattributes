@@ -1,0 +1,5 @@
+# 源码/语料统一 LF，保证跨平台 clone 后行为一致
+* text=auto eol=lf
+
+# 产出快照按原字节存取：含 CRLF 与引号内换行，任何归一化都会破坏逐字节复现
+sample_output/** -text

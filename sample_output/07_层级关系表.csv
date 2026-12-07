@@ -1,0 +1,12 @@
+﻿上位词头,下位词头,关系,说明
+卫星互联网,卫星通信网络,上下位,closeMatch
+免疫治疗,免疫细胞治疗,上下位,narrower
+大模型,通用大模型,上下位,narrower
+大模型,行业大模型,上下位,narrower
+量子计算,量子计算机,上下位,narrower
+量子计算,专用量子计算机,上下位,narrower
+卫星互联网,手机直连卫星,上下位,narrower
+脑机接口,植入式电极,上下位,narrower
+脑机接口,神经调控,上下位,narrower
+免疫治疗,细胞免疫,上下位,closeMatch
+脑机接口,脑信号传感,上下位,narrower
