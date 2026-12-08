@@ -52,15 +52,30 @@ flowchart LR
 
 重跑 05 结果可能与本版略有差异（`temperature=0` 仅降低波动），`sample_output/` 为固定快照。
 
-## 运行
+## 快速开始
+
+环境要求 Python 3.11+。
 
 ```bash
 pip install -r requirements.txt
-python pipeline/run_all.py --offline   # 复用仓库快照，不调模型
+
+# 配置 LLM（05 及以后需要）
+cp .env.example data/.env              # PowerShell: Copy-Item .env.example data/.env
+# 编辑 data/.env，填入 DEEPSEEK_API_KEY
+
+# 一键运行 01–07
+python pipeline/run_all.py --offline   # 复用 sample_output 的判定记录，不调用模型
+python pipeline/run_all.py             # 调用 DeepSeek，需要 Key
+
+# 质量抽检（可选）
+python pipeline/08_quality_check.py          # 生成 15% 抽样表
+python pipeline/08_quality_check.py --kappa  # 填完后计算一致性系数
+
+# 回归测试
 python -m unittest discover -s tests
 ```
 
-需调用模型时，复制 `.env.example` 为 `data/.env` 填 `DEEPSEEK_API_KEY`，执行 `python pipeline/run_all.py`（Python 3.11+）。
+`run_all.py` 逐步串行，任一步失败即中断。未配置 Key 时 01–04 会先跑完，到 05 报错退出。`--offline` 仅回放 05 的判定记录，故 06–07 与仓库结果一致；修改语料或 01–04 后须重跑 05。
 
 ## 评估
 
