@@ -101,7 +101,9 @@ def build_prompt(term: str, context: str, retry: bool = False) -> str:
 
 
 def judge(term: str, context: str, retry: bool = False) -> dict:
-    digest = hashlib.sha256((PROMPT_VERSION + PROMPT_HASH + ("-retry" if retry else "") + term + context).encode("utf-8")).hexdigest()
+    # 缓存键包含模型与端点：换模型后不得复用旧模型的判定结果
+    key = "|".join((PROMPT_VERSION, PROMPT_HASH, MODEL, BASE, "-retry" if retry else "")) + term + context
+    digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
     cache_file = CACHE / f"{digest}.json"
     if cache_file.exists():
         return json.loads(cache_file.read_text(encoding="utf-8"))
